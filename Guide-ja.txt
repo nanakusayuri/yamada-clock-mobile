@@ -1,0 +1,1 @@
+ショートカット：設定画面でURLをコピーし、「URL」と「URLを開く」を追加してホーム画面に追加します。Widget：ScriptableにYamadaWidget.jsを貼り付け、実行して設定URLを入力し、ホーム画面にWidgetを追加します。更新頻度はiOSに依存します。

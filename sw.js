@@ -1,9 +1,9 @@
-const CACHE='yamada-ios-build08';
+const CACHE='yamada-ios-build09';
 const ROOT=new URL('./',self.registration.scope).href;
 const INDEX=new URL('index.html',ROOT).href;
 const OPTIONAL=['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','mascot.png','YamadaWidget.js'];
-async function prepare(){const c=await caches.open(CACHE);const r=await fetch(INDEX,{cache:'reload'});if(!r.ok||!(await r.clone().text()).includes('YAMADA_BUILD_08'))throw Error('Core unavailable');await c.put(INDEX,r.clone());await c.put(ROOT,r);await Promise.allSettled(OPTIONAL.map(async f=>{const u=new URL(f,ROOT).href;const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}));}
+async function prepare(){const c=await caches.open(CACHE);const r=await fetch(INDEX,{cache:'reload'});if(!r.ok||!(await r.clone().text()).includes('YAMADA_BUILD_09'))throw Error('Core unavailable');await c.put(INDEX,r.clone());await c.put(ROOT,r);await Promise.allSettled(OPTIONAL.map(async f=>{const u=new URL(f,ROOT).href;const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}));}
 self.addEventListener('install',e=>e.waitUntil(prepare().then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('message',e=>{const p=e.ports[0];if(!p)return;e.waitUntil((async()=>{try{if(e.data==='prepare')await prepare();const c=await caches.open(CACHE);p.postMessage({ready:!!(await c.match(INDEX)),build:8});}catch{p.postMessage({ready:false,build:8});}})());});
+self.addEventListener('message',e=>{const p=e.ports[0];if(!p)return;e.waitUntil((async()=>{try{if(e.data==='prepare')await prepare();const c=await caches.open(CACHE);p.postMessage({ready:!!(await c.match(INDEX)),build:9});}catch{p.postMessage({ready:false,build:9});}})());});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(ROOT))return; if(u.searchParams.has('buildcheck')){e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>new Response('Offline',{status:503,headers:{'X-Yamada-Offline':'1'}})));return;}if(e.request.mode==='navigate'||u.pathname===new URL(INDEX).pathname){e.respondWith((async()=>{try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok)return r;}catch{}const c=await caches.open(CACHE);return await c.match(INDEX)||await caches.match(INDEX)||Response.error();})());}else e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||await fetch(e.request);})());});

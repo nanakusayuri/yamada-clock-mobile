@@ -1,0 +1,1 @@
+捷徑：新增「URL」與「打開 URL」，使用設定頁複製的網址。加入主畫面。Widget：安裝 Scriptable，貼上 YamadaWidget.js，執行並貼上設定網址，再新增 Scriptable 小工具。時間更新由 iOS 決定。

@@ -1,0 +1,1 @@
+Shortcuts: copy a page URL in Settings, add URL and Open URLs actions, then add to Home Screen. Widget: paste YamadaWidget.js into Scriptable, run it and enter the settings URL, then add a Scriptable widget. Refresh frequency is controlled by iOS.
